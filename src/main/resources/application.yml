@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: gcs-storage-app
+
+  # ── Disable web server — this is a CLI tool ─────────────────────────
+  main:
+    web-application-type: none
+    banner-mode: off
+
+  cloud:
+    vault:
+      enabled: false
+
+# ── GCS Defaults ───────────────────────────────────────────────────────
+gcs:
+  project-id: ${GCS_PROJECT_ID:your-gcp-project-id}
+  bucket-name: ${GCS_BUCKET_NAME:your-bucket-name}
+  endpoint:
+  credentials:
+    use-application-default: ${GCS_USE_ADC:true}
+    encoded-key: ${GCS_CREDENTIALS_ENCODED_KEY:}
+  upload:
+    max-size-bytes: 524288000   # 500 MB
+
+# ── Resilience4j ────────────────────────────────────────────────────────
+resilience4j:
+  circuitbreaker:
+    instances:
+      gcs:
+        register-health-indicator: false
+        sliding-window-size: 5
+        failure-rate-threshold: 60
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+  retry:
+    instances:
+      gcs:
+        max-attempts: 3
+        wait-duration: 500ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+
+# ── Logging (minimal for CLI) ──────────────────────────────────────────
+logging:
+  level:
+    root: WARN
+    com.enterprise.storage: INFO
+    org.springframework.cloud.vault: WARN

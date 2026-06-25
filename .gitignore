@@ -1,0 +1,26 @@
+# Maven build artifacts
+target/
+
+# IDE specific files
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.classpath
+.project
+.factorypath
+
+# Secrets & Environment configs
+.env
+GOOGLE_APPLICATION_CREDENTIALS
+*.json
+*.pem
+*.key
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,20 @@
+# ── Production Profile Configurations ──────────────────────────────────
+# Active when running with: -Dspring.profiles.active=prod
+#
+# Connects to HashiCorp Vault during bootstrap to resolve GCS credentials.
+
+spring:
+  config:
+    import: "vault://"
+  cloud:
+    vault:
+      enabled: true
+      fail-fast: true
+      uri: ${VAULT_ADDR:http://localhost:8200}
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      scheme: http
+      kv:
+        enabled: true
+        backend: secret
+        default-context: gcs-storage-app

@@ -1,0 +1,12 @@
+# ── Local Profile Configurations ───────────────────────────────────────
+# Active when running with: -Dspring.profiles.active=local
+#
+# Bypasses HashiCorp Vault. Authenticates via local user ADC (gcloud auth).
+
+gcs:
+  # Overwrite these properties to point to your local sandbox if needed
+  project-id: ${GCS_PROJECT_ID:your-gcp-project-id}
+  bucket-name: ${GCS_BUCKET_NAME:your-bucket-name}
+  
+  # For local testing with a GCS emulator (e.g. fake-gcs-server), uncomment:
+  # endpoint: http://localhost:4443
